@@ -254,8 +254,10 @@ function initCU02() {
   const instructorSelect = document.getElementById('nuevo-instructor-select');
   const alertSobrecupo = document.getElementById('cu02-alert-sobrecupo');
   const inputFiltroLiberar = document.getElementById('input-filtro-liberar');
+
   const inputFechaAsistencia = document.getElementById('filtro-fecha-asistencia');
   const btnRefrescarAsistencias = document.getElementById('btn-refrescar-asistencias');
+
 
   const btnInscribir = document.getElementById('cu02-btn-inscribir');
   const btnPagoAdeudo = document.getElementById('btn-registrar-pago-adeudo');
@@ -267,6 +269,7 @@ function initCU02() {
   let isSubmittingAdeudo = false;
   let isSubmittingGrupo = false;
   let isSubmittingBaja = false;
+
 
   if (inputFechaAsistencia && !inputFechaAsistencia.value) {
     const hoy = new Date();
@@ -315,9 +318,9 @@ function initCU02() {
 
       // 4. Obtener Alumnos Pendientes de Pago
       await cargarAlumnosPendientes();
-
-      // 5. Obtener Asistencias Sincronizadas (Corrección DEF-01)
+    // 5. Obtener Asistencias Sincronizadas (Corrección DEF-01)
       await cargarAsistenciasRecepcion();
+
     } catch (e) {
       console.error('Error al conectar con la base de datos:', e);
     }
@@ -325,7 +328,6 @@ function initCU02() {
 
   // B. RENDERIZAR TABLA DE AFOROS EN VIVO
   function renderizarTablaAulas(grupos) {
-    const tbody = document.querySelector('#tab-aulas .desk-table tbody');
     if (!tbody) return;
 
     tbody.innerHTML = '';
